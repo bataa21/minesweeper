@@ -119,6 +119,39 @@
   @keyframes explode { to { transform: translate(-50%, -50%) scale(4); opacity: 0; } }
   .screen-shake { animation: shake 0.4s; }
   @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
+    /* ☀️ Гэрэлт горим (Light Mode) */
+  body.light-mode {
+    background: #f0f0f5; color: #1e1e2e;
+  }
+  body.light-mode h1 { color: #d48a00; }
+  body.light-mode .controls button { background: #d8d8e8; color: #1e1e2e; }
+  body.light-mode .controls button.active { background: #f5c542; color: #1e1e2e; }
+  body.light-mode .status { background: #e0e0ea; color: #1e1e2e; }
+  body.light-mode .status span { color: #d48a00; }
+  body.light-mode .msg { color: #d48a00; }
+  body.light-mode .hint-text { color: #666; }
+  
+  body.light-mode #board { background: #ccc; }
+  body.light-mode .cell { background: #b0b0c8; color: #1e1e2e; }
+  body.light-mode .cell:active { background: #c8c8d8; }
+  body.light-mode .cell.open { background: #fff; color: #1e1e2e; }
+  body.light-mode .cell.open.mine { background: #e74c3c; color: #fff; }
+  body.light-mode .cell.flag { background: #f5c542; }
+  
+  /* Цонх болон тохиргооны хэсэг */
+  body.light-mode .modal-content { background: #fff; color: #1e1e2e; }
+  body.light-mode .modal-header h2 { color: #d48a00; }
+  body.light-mode .settings-section h3 { color: #888; }
+  body.light-mode .level-grid button { background: #e0e0ea; color: #1e1e2e; }
+  body.light-mode .level-grid button.active { background: #f5c542; color: #1e1e2e; }
+  body.light-mode .tutorial-box { background: #f0f0f5; border-left-color: #d48a00; }
+  body.light-mode .tutorial-box h4 { color: #1e1e2e; }
+  body.light-mode .tutorial-box p { color: #444; }
+  body.light-mode .leaderboard-table th { color: #888; }
+  body.light-mode .leaderboard-table td { color: #1e1e2e; border-bottom-color: #ddd; }
+  body.light-mode .close-btn { color: #888; }
+  body.light-mode .close-btn:hover { background: #eee; color: #1e1e2e; }
+
 </style>
 </head>
 <body>
@@ -155,6 +188,10 @@
         <button id="lvl-med">Дунд<br><small>12x12</small></button>
         <button id="lvl-hard">Хүнд<br><small>16x16</small></button>
       </div>
+    </div>
+        <div class="settings-section">
+      <h3>Загвар</h3>
+      <button id="theme-toggle" style="width: 100%; background: #55557a; padding: 12px; font-size: 16px;">☀️ Гэрэлт горим руу солих</button>
     </div>
 
     <div class="settings-section">
@@ -581,6 +618,36 @@ document.getElementById('lvl-hard').onclick = () => setLevel('hard');
 window.addEventListener('resize', () => { boardEl.style.setProperty('--size', sizeFor(cfg.cols)); });
 
 init();
+// ==========================================
+// 🌗 ХАРАНХУЙ / ГЭРЭЛТ ГОРИМ
+// ==========================================
+const themeToggleBtn = document.getElementById('theme-toggle');
+
+function applyTheme(isLight) {
+  if (isLight) {
+    document.body.classList.add('light-mode');
+    themeToggleBtn.textContent = '🌙 Харанхуй горим руу солих';
+    localStorage.setItem('minesweeper_theme', 'light');
+  } else {
+    document.body.classList.remove('light-mode');
+    themeToggleBtn.textContent = '☀️ Гэрэлт горим руу солих';
+    localStorage.setItem('minesweeper_theme', 'dark');
+  }
+}
+
+// Хадгалагдсан горимыг шалгах
+const savedTheme = localStorage.getItem('minesweeper_theme');
+if (savedTheme === 'light') {
+  applyTheme(true);
+} else {
+  applyTheme(false); // Анхдагчаар харанхуй
+}
+
+// Товч дарахад солих
+themeToggleBtn.addEventListener('click', () => {
+  const isLight = document.body.classList.contains('light-mode');
+  applyTheme(!isLight);
+});
 // Версийг дэлгэцэнд харуулах
 document.getElementById('app-version').textContent = `v${APP_VERSION}`;
 

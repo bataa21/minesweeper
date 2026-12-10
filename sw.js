@@ -1,11 +1,12 @@
-const CACHE_NAME = 'minesweeper-mn-V2.9';
+const CACHE_NAME = 'minesweeper-V3.0';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png'
+  './icon-v2-192.png',
+  './icon-v2-512.png'
 ];
+
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

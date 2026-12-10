@@ -119,38 +119,75 @@
   @keyframes explode { to { transform: translate(-50%, -50%) scale(4); opacity: 0; } }
   .screen-shake { animation: shake 0.4s; }
   @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-5px); } 100% { transform: translateX(0); } }
-    /* ☀️ Гэрэлт горим (Light Mode) */
+     /* ☀️ Гэрэлт горим (Цэнхэр өнгөтэй) */
   body.light-mode {
-    background: #f0f0f5; color: #1e1e2e;
+    background: #2E86C1; /* Зураг дээрх гоёмсог цэнхэр */
+    color: #fff; 
   }
-  body.light-mode h1 { color: #d48a00; }
-  body.light-mode .controls button { background: #d8d8e8; color: #1e1e2e; }
+  body.light-mode h1 { color: #f5c542; }
+  body.light-mode .controls button { background: #ffffff; color: #2E86C1; font-weight: bold; }
   body.light-mode .controls button.active { background: #f5c542; color: #1e1e2e; }
-  body.light-mode .status { background: #e0e0ea; color: #1e1e2e; }
-  body.light-mode .status span { color: #d48a00; }
-  body.light-mode .msg { color: #d48a00; }
-  body.light-mode .hint-text { color: #666; }
+  body.light-mode .status { background: #1e1e2e; color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+  body.light-mode .status span { color: #f5c542; }
+    /* Мессеж болон доорх бичгийн дэвсгэрийг цэвэрлэх */
+  body.light-mode .msg { 
+    background: transparent; /* Дэвсгэрийг арилгах */
+    color: #f5c542; 
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8); /* Бичгийг тодруулах */
+  }
   
-  body.light-mode #board { background: #ccc; }
-  body.light-mode .cell { background: #b0b0c8; color: #1e1e2e; }
-  body.light-mode .cell:active { background: #c8c8d8; }
-  body.light-mode .cell.open { background: #fff; color: #1e1e2e; }
+  body.light-mode .hint-text { 
+    background: transparent; /* Дэвсгэрийг арилгах */
+    color: #fff; 
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); 
+  }
+  body.light-mode .hint-text { color: #eee; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+    body.light-mode .status { 
+    background: #1e1e2e; 
+    color: #fff; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+  }
+  body.light-mode .status span { color: #f5c542; }
+  
+  /* Тоглоомын хүснэгт */
+   /* Тоглоомын хүснэгтийн өнгө */
+  body.light-mode #board { background: #1e1e2e; padding: 5px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+  
+  /* Нээгдээгүй нүд (Илүү саарал, тод) */
+  body.light-mode .cell { 
+    background: #b0b8c0; 
+    color: #1e1e2e; 
+    border: 1px solid #9098a0; 
+  }
+  body.light-mode .cell:active { background: #a0a8b0; }
+  
+  /* Нээгдсэн нүд (Цагаан) */
+  body.light-mode .cell.open { 
+    background: #ffffff; 
+    color: #1e1e2e; 
+    border: 1px solid #ddd; 
+  }
+  
+  body.light-mode .cell.open.mine { background: #e74c3c; color: #fff; border: 1px solid #c0392b; }
+  body.light-mode .cell.flag { background: #f5c542; border: 1px solid #d4a017; }
+  body.light-mode .cell:active { background: #d0d0d0; }
+  body.light-mode .cell.open { background: #f5f5f5; color: #1e1e2e; border: 1px solid #ddd; }
   body.light-mode .cell.open.mine { background: #e74c3c; color: #fff; }
   body.light-mode .cell.flag { background: #f5c542; }
   
   /* Цонх болон тохиргооны хэсэг */
-  body.light-mode .modal-content { background: #fff; color: #1e1e2e; }
+  body.light-mode .modal-content { background: #f8f9fa; color: #1e1e2e; }
   body.light-mode .modal-header h2 { color: #d48a00; }
-  body.light-mode .settings-section h3 { color: #888; }
-  body.light-mode .level-grid button { background: #e0e0ea; color: #1e1e2e; }
+  body.light-mode .settings-section h3 { color: #555; }
+  body.light-mode .level-grid button { background: #e0e0e0; color: #1e1e2e; }
   body.light-mode .level-grid button.active { background: #f5c542; color: #1e1e2e; }
-  body.light-mode .tutorial-box { background: #f0f0f5; border-left-color: #d48a00; }
+  body.light-mode .tutorial-box { background: #fff; border-left-color: #2E86C1; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
   body.light-mode .tutorial-box h4 { color: #1e1e2e; }
   body.light-mode .tutorial-box p { color: #444; }
-  body.light-mode .leaderboard-table th { color: #888; }
-  body.light-mode .leaderboard-table td { color: #1e1e2e; border-bottom-color: #ddd; }
-  body.light-mode .close-btn { color: #888; }
-  body.light-mode .close-btn:hover { background: #eee; color: #1e1e2e; }
+  body.light-mode .leaderboard-table th { color: #666; }
+  body.light-mode .leaderboard-table td { color: #1e1e2e; border-bottom: 1px solid #ddd; }
+  body.light-mode .close-btn { color: #666; }
+  body.light-mode .close-btn:hover { background: #ddd; color: #000; }
 
 </style>
 </head>

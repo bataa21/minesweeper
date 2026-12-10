@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minesweeper-mn-V2.8';
+const CACHE_NAME = 'minesweeper-mn-V2.9';
 const ASSETS = [
   './',
   './index.html',
